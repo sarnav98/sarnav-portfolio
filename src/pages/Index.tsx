@@ -35,13 +35,27 @@ const experience = [
   },
 ];
 
-const tools = [
-  { title: "Languages", items: "Java, Python, SQL, Gherkin, Shell scripting" },
-  { title: "Automation", items: "Selenium WebDriver, Playwright, TestNG, Cucumber, Serenity BDD, JUnit" },
-  { title: "API & data", items: "Postman, RestAssured, Oracle, MySQL, DB2" },
-  { title: "Delivery", items: "Jenkins, Git, GitHub, Maven, Jira, qTest, Azure DevOps" },
-  { title: "Platforms", items: "Salesforce Financial Services Cloud, Azure, GCP, Terraform" },
+const technologies = [
+  { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
+  { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+  { name: "Selenium", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg" },
+  { name: "Playwright", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg" },
+  { name: "Cucumber", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cucumber/cucumber-plain.svg" },
+  { name: "JUnit", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/junit/junit-original.svg" },
+  { name: "Postman", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" },
+  { name: "Oracle", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" },
+  { name: "MySQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+  { name: "Jenkins", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" },
+  { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+  { name: "GitHub", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+  { name: "Maven", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" },
+  { name: "Jira", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" },
+  { name: "Azure", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" },
+  { name: "Google Cloud", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" },
+  { name: "Terraform", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" },
+  { name: "Salesforce", logo: "https://cdn.simpleicons.org/salesforce/00A1E0" },
 ];
+const additionalTools = ["SQL", "TestNG", "Serenity BDD", "RestAssured", "Gherkin", "Shell scripting", "DB2", "qTest", "Azure DevOps"];
 
 const certifications = [
   "Java Programming Masterclass · Udemy",
@@ -76,7 +90,6 @@ export default function Index() {
       <header className="header">
         <a className="logo" href="#top">Sarnav<span>.</span></a>
         <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#tools">Tools</a>
           <a href="#about">About</a>
@@ -96,29 +109,7 @@ export default function Index() {
             <div><strong>QA</strong><span>Area of focus</span></div>
           </div>
         </div>
-        <a href="#work" className="scroll-link">EXPLORE MY WORK <ArrowDownRight size={16} /></a>
-      </section>
-
-      <section className="work-section" id="work">
-        <SectionTitle number="01" title="Selected work" subtitle="A project and the kind of engineering problems I enjoy working on." />
-        <a className="project-row" href="https://github.com/sarnav98" target="_blank" rel="noreferrer">
-          <div className="project-index">01 / PROJECT</div>
-          <div className="project-copy">
-            <h3>Web-based Medical Chatbot</h3>
-            <p>A web chatbot built with HTML, CSS and JavaScript, backed by Google Cloud Dialogflow. Developed as an academic project.</p>
-            <span>HTML · CSS · JavaScript · Dialogflow</span>
-          </div>
-          <ArrowUpRight className="project-arrow" size={22} />
-        </a>
-        <a className="project-row" href="https://github.com/sarnav98" target="_blank" rel="noreferrer">
-          <div className="project-index">02 / CODE</div>
-          <div className="project-copy">
-            <h3>Automation & engineering projects</h3>
-            <p>Explore code, experiments and repositories covering software testing, automation and development.</p>
-            <span>GITHUB · OPEN SOURCE · EXPERIMENTS</span>
-          </div>
-          <ArrowUpRight className="project-arrow" size={22} />
-        </a>
+        <a href="#experience" className="scroll-link">EXPLORE EXPERIENCE <ArrowDownRight size={16} /></a>
       </section>
 
       <section className="experience-section" id="experience">
@@ -140,14 +131,18 @@ export default function Index() {
 
       <section className="tools-section" id="tools">
         <SectionTitle number="03" title="Tools & technologies" subtitle="A practical toolkit for building and validating software." />
-        <div className="tools-list">
-          {tools.map((group) => (
-            <div className="tool-row" key={group.title}>
-              <h3>{group.title}</h3><p>{group.items}</p>
+        <div className="technology-grid">
+          {technologies.map((tech) => (
+            <div className="technology-item" key={tech.name}>
+              <img src={tech.logo} alt="" loading="lazy" />
+              <span>{tech.name}</span>
             </div>
           ))}
         </div>
-      </section>
+        <div className="additional-tools">
+          <span>ALSO WORKED WITH</span>
+          <p>{additionalTools.join(" · ")}</p>
+        </div>      </section>
 
       <section className="about-section" id="about">
         <SectionTitle number="04" title="A little about me" />
@@ -174,9 +169,13 @@ export default function Index() {
         <p className="eyebrow">HAVE A PROJECT OR OPPORTUNITY?</p>
         <h2>Let’s work<br /><span>together.</span></h2>
         <a className="footer-email" href="mailto:sarnavdutta2011@gmail.com">sarnavdutta2011@gmail.com <ArrowUpRight size={19} /></a>
+        <a className="github-finale" href="https://github.com/sarnav98" target="_blank" rel="noreferrer">
+          <span><Github size={21} /> EXPLORE MY GITHUB</span>
+          <ArrowUpRight size={24} />
+        </a>
         <div className="footer-bottom">
           <span>© 2026 SARNAV DUTTA</span>
-          <div>{socials.map(({ label, href, icon: Icon }) => <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"}><Icon size={15} /> {label}</a>)}</div>
+          <div>{socials.filter(({ label }) => label !== "GitHub").map(({ label, href, icon: Icon }) => <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"}><Icon size={15} /> {label}</a>)}</div>
           <a href="#top">BACK TO TOP ↑</a>
         </div>
       </footer>
