@@ -259,3 +259,111 @@ body { background: var(--paper); color: var(--ink); }
 @media (max-width: 420px) {
   .technology-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Final visual direction: near-black, warm yellow, restrained motion */
+:root {
+  color: #f4f1e8;
+  background: #090909;
+  --paper: #090909;
+  --ink: #f4f1e8;
+  --muted: #aaa69a;
+  --line: #30302b;
+  --accent: #f2d34f;
+  --surface: #151513;
+}
+body { background: #090909; color: #f4f1e8; }
+::selection { background: #f2d34f; color: #090909; }
+.logo span, .hero h1 span, .footer h2 span { color: #f2d34f; }
+.header { border-color: #30302b; }
+.header nav a, .header-contact { color: #bcb9af; }
+.header nav a:hover, .header-contact:hover, .footer-bottom a:hover { color: #f2d34f; }
+.header-contact { border-color: #555044; }
+.hero-topline, .experience-date small, .experience-heading span, .project-index,
+.project-copy span, .footer-bottom, .hero-meta span { color: #88867e; }
+.hero-label, .eyebrow, .section-number, .experience-content h4, .project-arrow,
+.tool-row h3, .education span { color: #f2d34f; }
+.hero-intro, .section-title p, .project-copy p, .experience-content > p, .about-copy,
+.education p:not(.eyebrow), .certification-list p { color: #b5b1a7; }
+.hero-meta { background: #151513; border-color: #37362f; }
+.hero-meta div { border-color: #37362f; }
+.hero-meta strong { color: #f7f4ec; }
+.scroll-link { color: #e8e4d9; border-color: #f2d34f; }
+.project-row { background: #151513; border-color: #35342d; }
+.project-row:hover { border-color: #f2d34f; background: #1d1c17; }
+.experience-list, .experience-row, .work-section, .experience-section, .tools-section,
+.about-section, .certification-section, .footer { border-color: #30302b; }
+.skill-tags span { color: #c9c5ba; background: #191916; border-color: #39382f; }
+.tools-section { background: #121210; }
+.education { border-color: #484537; }
+.footer { background: #121210; }
+.footer-email { color: #f4f1e8; border-color: #f2d34f; }
+.footer-email svg { color: #f2d34f; }
+.footer-bottom { border-color: #39382f; }
+.technology-item {
+  background: #171714;
+  border-color: #38372f;
+  transition: transform .28s ease, border-color .28s ease, background .28s ease, box-shadow .28s ease;
+}
+.technology-item:hover {
+  transform: translateY(-5px);
+  border-color: #f2d34f;
+  background: #201f18;
+  box-shadow: 0 12px 28px rgba(0,0,0,.24);
+}
+.technology-item span { color: #dedacf; }
+.technology-item img { transition: transform .28s ease; }
+.technology-item:hover img { transform: scale(1.12); }
+.additional-tools { border-color: #39382f; }
+.additional-tools p { color: #b5b1a7; }
+.github-finale { color: #f4f1e8; border-color: #484537; }
+.github-finale svg { color: #f2d34f; }
+.github-finale:hover { color: #f2d34f; border-color: #f2d34f; }
+
+/* Subtle entrance and interaction motion */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes accent-breathe {
+  0%, 100% { text-shadow: 0 0 0 rgba(242,211,79,0); }
+  50% { text-shadow: 0 0 24px rgba(242,211,79,.16); }
+}
+@keyframes line-grow {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+.hero-label { animation: rise-in .65s ease both; }
+.hero h1 { animation: rise-in .8s .08s ease both; }
+.hero h1 span { animation: accent-breathe 5s 1s ease-in-out infinite; }
+.hero-intro { animation: rise-in .7s .2s ease both; }
+.hero-meta { animation: rise-in .7s .3s ease both; }
+.scroll-link { animation: rise-in .7s .4s ease both; }
+.header { animation: rise-in .5s ease both; }
+.section-title { animation: rise-in .7s ease both; }
+.project-row, .experience-row, .technology-item, .certification-list p {
+  animation: rise-in .65s ease both;
+}
+.project-row:nth-child(2), .experience-row:nth-child(2), .technology-item:nth-child(2) { animation-delay: .06s; }
+.project-row:nth-child(3), .experience-row:nth-child(3), .technology-item:nth-child(3) { animation-delay: .12s; }
+.experience-row:nth-child(4), .technology-item:nth-child(4) { animation-delay: .18s; }
+.technology-item:nth-child(5) { animation-delay: .24s; }
+.scroll-link::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  background: #f2d34f;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  animation: line-grow .8s .55s ease both;
+}
+.scroll-link { position: relative; }
+.project-row, .github-finale, .header-contact { transition: color .25s ease, border-color .25s ease, background .25s ease, transform .25s ease; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
