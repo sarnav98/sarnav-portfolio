@@ -53,11 +53,14 @@ const technologies = [
   { name: "Azure", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" },
   { name: "Google Cloud", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" },
   { name: "Terraform", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" },
-  { name: "Salesforce", logo: "https://cdn.simpleicons.org/salesforce/00A1E0" },
+  { name: "Salesforce", logo: "https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg" },
 ];
 const additionalTools = ["SQL", "TestNG", "Serenity BDD", "RestAssured", "Gherkin", "Shell scripting", "DB2", "qTest", "Azure DevOps"];
 
 const certifications = [
+  "Claude Certified Associate · Foundations · Anthropic",
+  "Claude Certified Architect · Foundations · Anthropic",
+  "Certified Professional - Selenium Automation Testing (CPSAT) · Agile Testing Alliance",
   "Java Programming Masterclass · Udemy",
   "Big Data 101 · IBM",
   "Big Data Foundations · IBM",
