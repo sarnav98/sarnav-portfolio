@@ -1,215 +1,185 @@
-import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Mail, MapPin, Menu, X } from "lucide-react";
-import { calculateExperienceYears } from "@/lib/experience";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 
-const nav = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Toolkit", href: "#toolkit" },
-  { label: "Contact", href: "#contact" },
-];
-
-const roles = [
+const experience = [
   {
-    company: "Deloitte",
-    role: "Automation QA",
+    company: "Deloitte USI",
+    role: "Consultant · Automation QA",
     period: "Apr 2026 — Present",
-    place: "Hyderabad, India",
-    detail: "Building and maintaining automated quality workflows for enterprise applications.",
-    tags: ["Selenium", "Java", "Cucumber", "Serenity", "Salesforce FSC", "Jira"],
-    current: true,
+    location: "Hyderabad, India",
+    description: "Working on automation for a Salesforce Financial Services Cloud platform in the wealth management domain. Building and maintaining UI automation with Java, Selenium, Cucumber BDD and Serenity BDD.",
+    skills: ["Java", "Selenium", "Cucumber BDD", "Serenity BDD", "Salesforce FSC", "Jira"],
   },
   {
     company: "Tata Consultancy Services",
-    role: "Automation Test Engineer",
+    role: "Automation Test Engineer / QA Lead",
     period: "Feb 2023 — Apr 2026",
-    place: "India",
-    detail: "Worked on UI and API automation, regression coverage, and reusable test framework components.",
-    tags: ["Selenium", "TestNG", "Cucumber", "Postman", "Allure"],
+    location: "India",
+    description: "Automated regression scenarios, improved parallel execution, validated REST APIs and supported release sign-offs. Mentored team members on automation framework practices.",
+    skills: ["Selenium", "TestNG", "Cucumber", "Postman", "RestAssured"],
   },
   {
     company: "RS Software",
-    role: "Software Engineer",
+    role: "Automation Test Engineer",
     period: "Aug 2022 — Jan 2023",
-    place: "Kolkata, India",
-    detail: "Worked on payment-domain software quality and automated test coverage.",
-    tags: ["WebDriver", "TestNG", "Cucumber", "Jenkins", "SQL"],
+    location: "Kolkata, India",
+    description: "Built and maintained Selenium, Cucumber and TestNG automation, improved Gherkin scenario coverage and integrated test execution with Jenkins.",
+    skills: ["Selenium", "Cucumber", "TestNG", "Jenkins", "SQL"],
   },
   {
     company: "Infogain",
-    role: "Software Engineer",
+    role: "Test Analyst",
     period: "Jul 2021 — Aug 2022",
-    place: "India",
-    detail: "Developed test automation and API validation for enterprise applications.",
-    tags: ["Selenium", "RestAssured", "Azure DevOps", "Apache POI"],
+    location: "India",
+    description: "Developed data-driven Selenium automation, API validation and regression coverage for enterprise applications.",
+    skills: ["Selenium WebDriver", "Apache POI", "RestAssured", "Azure DevOps"],
   },
 ];
 
-const groups = [
-  { name: "Languages", skills: ["Java", "Python", "SQL", "Shell", "PowerShell"] },
-  { name: "Automation", skills: ["Selenium", "Playwright", "TestNG", "Cucumber", "JUnit", "Serenity", "RestAssured"] },
-  { name: "Platforms & tools", skills: ["Jenkins", "GitHub", "Jira", "Postman", "Azure DevOps", "Maven"] },
-  { name: "Data & cloud", skills: ["Oracle", "MySQL", "DB2", "Azure", "GCP", "Terraform"] },
+const tools = [
+  { title: "Languages", items: "Java, Python, SQL, Gherkin, Shell scripting" },
+  { title: "Automation", items: "Selenium WebDriver, Playwright, TestNG, Cucumber, Serenity BDD, JUnit" },
+  { title: "API & data", items: "Postman, RestAssured, Oracle, MySQL, DB2" },
+  { title: "Delivery", items: "Jenkins, Git, GitHub, Maven, Jira, qTest, Azure DevOps" },
+  { title: "Platforms", items: "Salesforce Financial Services Cloud, Azure, GCP, Terraform" },
 ];
 
-const links = [
-  { label: "GitHub", value: "github.com/sarnav98", href: "https://github.com/sarnav98", icon: Github },
-  { label: "LinkedIn", value: "linkedin.com/in/sarnav-dutta", href: "https://www.linkedin.com/in/sarnav-dutta/", icon: Linkedin },
-  { label: "Email", value: "sarnavdutta2011@gmail.com", href: "mailto:sarnavdutta2011@gmail.com", icon: Mail },
+const certifications = [
+  "Java Programming Masterclass · Udemy",
+  "Big Data 101 · IBM",
+  "Big Data Foundations · IBM",
+  "Blockchain Essentials · IBM",
+  "Developing Dynamic Web Applications · Oracle",
+  "Web Designing with HTML5, CSS3 & JavaScript · Oracle",
 ];
 
-function SectionHeading({ index, eyebrow, title, note }: { index: string; eyebrow: string; title: string; note?: string }) {
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sarnav-dutta/", icon: Linkedin },
+  { label: "GitHub", href: "https://github.com/sarnav98", icon: Github },
+  { label: "Email", href: "mailto:sarnavdutta2011@gmail.com", icon: Mail },
+];
+
+function SectionTitle({ number, title, subtitle }: { number: string; title: string; subtitle?: string }) {
   return (
-    <div className="section-heading">
-      <div className="section-index">{index}</div>
+    <div className="section-title">
+      <span className="section-number">{number}</span>
       <div>
-        <p className="eyebrow">{eyebrow}</p>
         <h2>{title}</h2>
+        {subtitle && <p>{subtitle}</p>}
       </div>
-      {note && <p className="section-note">{note}</p>}
     </div>
   );
 }
 
 export default function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const experience = calculateExperienceYears();
-
   return (
-    <div className="portfolio-shell">
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Sarnav Dutta home">SD<span>.</span></a>
-        <button className="mobile-menu-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-        <nav className={menuOpen ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation">
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>
-          ))}
-          <a className="nav-contact" href="mailto:sarnavdutta2011@gmail.com" onClick={() => setMenuOpen(false)}>Let’s talk <ArrowUpRight size={15} /></a>
+    <main className="portfolio" id="top">
+      <header className="header">
+        <a className="logo" href="#top">Sarnav<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#tools">Tools</a>
+          <a href="#about">About</a>
         </nav>
+        <a className="header-contact" href="mailto:sarnavdutta2011@gmail.com">Let’s talk <ArrowUpRight size={15} /></a>
       </header>
 
-      <main id="top">
-        <section className="hero-section" id="about">
-          <div className="hero-copy">
-            <p className="eyebrow hero-kicker"><span className="availability-dot" /> Automation QA · Hyderabad, India</p>
-            <h1>Building confidence<br />in every <span>release.</span></h1>
-            <p className="hero-description">
-              I’m Sarnav, a test automation engineer focused on reliable systems, thoughtful frameworks, and software that works the way people expect.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="mailto:sarnavdutta2011@gmail.com">Get in touch <ArrowUpRight size={16} /></a>
-              <a className="button button-secondary" href="https://drive.google.com/file/d/1-gFqIqdxnzU0paJl-Z2xmqDEyv52EsCh/view?usp=sharing" target="_blank" rel="noreferrer">View résumé <Download size={15} /></a>
-            </div>
-            <div className="social-links">
-              {links.slice(0, 2).map(({label, href, icon: Icon}) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer"><Icon size={16} /> {label}</a>
-              ))}
-              <a href="mailto:sarnavdutta2011@gmail.com"><Mail size={16} /> Email</a>
-            </div>
+      <section className="hero">
+        <div className="hero-topline"><span>PORTFOLIO · 2026</span><span>HYDERABAD, INDIA</span></div>
+        <p className="hero-label">HELLO, I’M SARNAV DUTTA</p>
+        <h1>Automation QA<br /><span>Engineer.</span></h1>
+        <div className="hero-bottom">
+          <p className="hero-intro">I build reliable test automation for complex software. Focused on scalable frameworks, quality engineering and making releases more dependable.</p>
+          <div className="hero-meta">
+            <div><strong>5+</strong><span>Years of experience</span></div>
+            <div><strong>04</strong><span>Organisations</span></div>
+            <div><strong>QA</strong><span>Area of focus</span></div>
           </div>
+        </div>
+        <a href="#work" className="scroll-link">EXPLORE MY WORK <ArrowDownRight size={16} /></a>
+      </section>
 
-          <div className="hero-aside" aria-label="Professional summary">
-            <div className="monogram-card">
-              <div className="monogram-top"><span>PROFILE / 001</span><span>IND · 2026</span></div>
-              <div className="monogram">S<span>.</span></div>
-              <div className="monogram-caption">Sarnav Dutta<br /><span>Quality engineering</span></div>
-              <div className="monogram-rule" />
-              <div className="monogram-bottom"><span>MAKE IT WORK.</span><span>MAKE IT TRUSTED.</span></div>
-            </div>
-            <div className="metric-row">
-              <div><strong>{experience}+</strong><span>Years in testing</span></div>
-              <div><strong>4</strong><span>Teams & companies</span></div>
-              <div><strong>QA</strong><span>Primary discipline</span></div>
-            </div>
+      <section className="work-section" id="work">
+        <SectionTitle number="01" title="Selected work" subtitle="A project and the kind of engineering problems I enjoy working on." />
+        <a className="project-row" href="https://github.com/sarnav98" target="_blank" rel="noreferrer">
+          <div className="project-index">01 / PROJECT</div>
+          <div className="project-copy">
+            <h3>Web-based Medical Chatbot</h3>
+            <p>A web chatbot built with HTML, CSS and JavaScript, backed by Google Cloud Dialogflow. Developed as an academic project.</p>
+            <span>HTML · CSS · JavaScript · Dialogflow</span>
           </div>
-          <a className="scroll-cue" href="#experience"><span>Scroll to explore</span><ArrowDown size={15} /></a>
-        </section>
+          <ArrowUpRight className="project-arrow" size={22} />
+        </a>
+        <a className="project-row" href="https://github.com/sarnav98" target="_blank" rel="noreferrer">
+          <div className="project-index">02 / CODE</div>
+          <div className="project-copy">
+            <h3>Automation & engineering projects</h3>
+            <p>Explore code, experiments and repositories covering software testing, automation and development.</p>
+            <span>GITHUB · OPEN SOURCE · EXPERIMENTS</span>
+          </div>
+          <ArrowUpRight className="project-arrow" size={22} />
+        </a>
+      </section>
 
-        <section className="intro-strip">
-          <p>THE WORK</p>
-          <p>Quality engineering for products where reliability matters.</p>
-          <span>01 / 04</span>
-        </section>
+      <section className="experience-section" id="experience">
+        <SectionTitle number="02" title="Experience" subtitle="Five years working across software quality, test automation and enterprise delivery." />
+        <div className="experience-list">
+          {experience.map((item, index) => (
+            <article className="experience-row" key={item.company}>
+              <div className="experience-date"><span>0{index + 1}</span><small>{item.period}</small></div>
+              <div className="experience-content">
+                <div className="experience-heading"><h3>{item.company}</h3><span>{item.location}</span></div>
+                <h4>{item.role}</h4>
+                <p>{item.description}</p>
+                <div className="skill-tags">{item.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-        <section className="content-section experience-section" id="experience">
-          <SectionHeading index="01" eyebrow="The path so far" title="Experience" note="A practical mix of enterprise delivery, test design, and automation engineering." />
-          <div className="experience-list">
-            {roles.map((role, i) => (
-              <article className="experience-item" key={role.company}>
-                <div className="experience-number">{String(i + 1).padStart(2, "0")}</div>
-                <div className="experience-main">
-                  <div className="experience-title-row">
-                    <div>
-                      <h3>{role.company}</h3>
-                      <p className="role-name">{role.role}</p>
-                    </div>
-                    {role.current && <span className="current-label"><span /> Current</span>}
-                  </div>
-                  <p className="role-detail">{role.detail}</p>
-                  <div className="tag-list">{role.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                </div>
-                <div className="experience-meta"><span>{role.period}</span><span>{role.place}</span></div>
-              </article>
-            ))}
-          </div>
-        </section>
+      <section className="tools-section" id="tools">
+        <SectionTitle number="03" title="Tools & technologies" subtitle="A practical toolkit for building and validating software." />
+        <div className="tools-list">
+          {tools.map((group) => (
+            <div className="tool-row" key={group.title}>
+              <h3>{group.title}</h3><p>{group.items}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <section className="toolkit-section" id="toolkit">
-          <div className="toolkit-inner">
-            <SectionHeading index="02" eyebrow="Tools of the trade" title="My toolkit" note="The technologies I use to build, test, and ship dependable software." />
-            <div className="toolkit-grid">
-              {groups.map((group, i) => (
-                <article className="toolkit-group" key={group.name}>
-                  <span className="toolkit-number">0{i + 1}</span>
-                  <h3>{group.name}</h3>
-                  <div className="tag-list">{group.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
-                </article>
-              ))}
-            </div>
+      <section className="about-section" id="about">
+        <SectionTitle number="04" title="A little about me" />
+        <div className="about-grid">
+          <div>
+            <p className="about-lead">Curious about how software works, and even more interested in making sure it works well.</p>
+            <p className="about-copy">I’m an Automation QA Engineer with 5+ years of experience across financial services and enterprise platforms. My work spans UI and API automation, framework development, regression testing and Agile delivery.</p>
           </div>
-        </section>
+          <div className="education">
+            <p className="eyebrow">EDUCATION</p>
+            <h3>Bachelor’s in Information Technology</h3>
+            <p>Techno Main Saltlake · Maulana Abul Kalam Azad University of Technology</p>
+            <span>2017 — 2021 · 7.57 CGPA</span>
+          </div>
+        </div>
+      </section>
 
-        <section className="education-section content-section">
-          <div className="education-card">
-            <div>
-              <p className="eyebrow">Education</p>
-              <h2>Information Technology</h2>
-              <p className="education-school">Techno India Saltlake · MAKAUT</p>
-            </div>
-            <span className="education-years">2017 — 2021</span>
-          </div>
-          <div className="education-card certification-card">
-            <div>
-              <p className="eyebrow">Selected learning</p>
-              <h2>CS50x · Harvard University</h2>
-              <p className="education-school">Course completed under David J. Malan</p>
-            </div>
-            <span className="education-years">Computer science</span>
-          </div>
-        </section>
+      <section className="certification-section">
+        <div className="certification-heading"><p className="eyebrow">CONTINUOUS LEARNING</p><h2>Certifications & learning</h2></div>
+        <div className="certification-list">{certifications.map((item) => <p key={item}>{item}</p>)}</div>
+      </section>
 
-        <section className="contact-section" id="contact">
-          <div className="contact-inner">
-            <div>
-              <p className="eyebrow">03 / Contact</p>
-              <h2>Let’s make<br />quality <span>matter.</span></h2>
-              <p className="contact-copy">Interested in engineering, automation, or an opportunity to work together? Drop me a note.</p>
-            </div>
-            <div className="contact-links">
-              {links.map(({label, value, href, icon: Icon}) => (
-                <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"}>
-                  <span className="contact-icon"><Icon size={18} /></span>
-                  <span><small>{label}</small><strong>{value}</strong></span>
-                  <ArrowUpRight size={17} />
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className="contact-footer"><span>HYDERABAD, INDIA</span><span>DESIGNED WITH INTENTION</span><a href="#top">Back to top ↑</a></div>
-        </section>
-      </main>
-    </div>
+      <footer className="footer" id="contact">
+        <p className="eyebrow">HAVE A PROJECT OR OPPORTUNITY?</p>
+        <h2>Let’s work<br /><span>together.</span></h2>
+        <a className="footer-email" href="mailto:sarnavdutta2011@gmail.com">sarnavdutta2011@gmail.com <ArrowUpRight size={19} /></a>
+        <div className="footer-bottom">
+          <span>© 2026 SARNAV DUTTA</span>
+          <div>{socials.map(({ label, href, icon: Icon }) => <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"}><Icon size={15} /> {label}</a>)}</div>
+          <a href="#top">BACK TO TOP ↑</a>
+        </div>
+      </footer>
+    </main>
   );
 }
